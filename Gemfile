@@ -18,6 +18,7 @@ gem "bootsnap", require: false
 gem "image_processing"
 gem "haml-rails"
 gem "html2haml"
+gem "pagy"
 
 group :development, :test do
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
