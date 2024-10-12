@@ -40,5 +40,8 @@ module HaikuApp
     config.generators.system_tests = nil
 
     config.active_storage.variant_processor = :vips
+
+    config.time_zone = "Asia/Tokyo"
+    config.i18n.default_locale = :ja
   end
 end
