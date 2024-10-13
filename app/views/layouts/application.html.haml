@@ -14,6 +14,7 @@
     %link{:href => "/icon.png", :rel => "apple-touch-icon"}/
     = stylesheet_link_tag "application", "data-turbo-track": "reload"
     = javascript_include_tag "application", "data-turbo-track": "reload", type: "module"
+    %script{:crossorigin => "anonymous", :src => "https://kit.fontawesome.com/edb788665f.js"}
   %body
     = render "layouts/header"
     = render "layouts/flash"

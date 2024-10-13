@@ -10,5 +10,13 @@ Rails.application.routes.draw do
 
   resources :users, only: [ :show ]
 
-  resources :posts
+  resources :posts do
+    resource :like, only: [ :create, :destroy ]
+  end
+
+  resources :likes, only: %i[index] do
+    collection do
+      get :ranking
+    end
+  end
 end

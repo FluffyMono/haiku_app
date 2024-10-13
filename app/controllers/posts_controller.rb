@@ -1,6 +1,6 @@
 class PostsController < ApplicationController
-  before_action :authenticate_user!, only: [:create, :destroy, :edit, :update]
-  before_action :correct_post,   only: [:destroy, :edit, :update]
+  before_action :authenticate_user!, only: [ :create, :destroy, :edit, :update ]
+  before_action :correct_post,   only: [ :destroy, :edit, :update ]
 
   def create
     @post = current_user.posts.build(post_params)
@@ -21,7 +21,7 @@ class PostsController < ApplicationController
   end
 
   def index
-    @pagy, @posts = pagy(Post.latest_order)
+    @pagy, @posts = pagy(Post.latest_order.with_attached_image)
   end
 
   def new
