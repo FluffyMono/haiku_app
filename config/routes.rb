@@ -9,5 +9,9 @@ Rails.application.routes.draw do
     resource :like, only: [ :create, :destroy ]
   end
 
-  resources :likes, only: %i[index]
+  resources :likes, only: %i[index] do
+    collection do
+      get :ranking
+    end
+  end
 end
