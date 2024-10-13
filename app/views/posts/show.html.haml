@@ -10,5 +10,5 @@
     = @post.line_bottom
   %li.timestamp
     = time_ago_in_words(@post.created_at) + '前'
--# .heart-btn
--#   = render 'likes/like', micropost: @micropost, like: @like
+.heart-btn
+  = render 'likes/like', post: @post, user: current_user 
