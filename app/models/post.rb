@@ -8,6 +8,7 @@ class Post < ApplicationRecord
   validates :line_top, :line_bottom, presence: true, length: { maximum: 7 }
   validates :line_middle, presence: true, length: { maximum: 10 }
   scope :latest_order, -> { order(created_at: :desc) }
+  scope :ordered_by_likes, -> {left_joins(:likes).group('posts.id').order('COUNT(likes.id) DESC')}
 
   def set_image(image)
     if image.nil?

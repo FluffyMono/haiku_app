@@ -23,4 +23,8 @@ class LikesController < ApplicationController
     @like.destroy!
     redirect_to post_path(post), notice: 'いいね解除しました'
   end
+
+  def ranking
+    @posts = Post.ordered_by_likes
+  end
 end
