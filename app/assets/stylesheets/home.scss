@@ -1,0 +1,42 @@
+// /* Added this CSS on home.css to make sure scroll down effects on GSAP by ensuring having enough height on home */
+
+// #title-section {
+//   padding: 100px 0;
+//   text-align: center;
+// }
+
+// body {
+//   height: 500vh;
+// }
+
+// .dummy-section {
+//   height: 100vh;
+//   background-image: url('/assets/sky_clouds_skies_clouds.jpg');
+//   background-size: cover;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+// }
+#title-section {
+  padding: 200px 0; /* Increased padding for more space */
+  text-align: center;
+  font-size: 3rem; /* Increased font size for the text */
+  //background-color: rgba(255, 255, 255, 0.8); /* Optional: Add background color to make text stand out */
+  line-height: 1.2; /* Adjust line-height for better readability */
+}
+
+body {
+  height: 500vh; /* Long page for scroll animations */
+}
+
+#dummy-section {
+  height: 100vh;
+  font-size: 6rem !important;
+  background-image: url('/assets/sky_clouds_skies_clouds.jpg');
+  background-size: cover;
+  background-position: center; /* Ensures the image is centered */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
