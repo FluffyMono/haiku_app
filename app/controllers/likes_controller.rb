@@ -1,5 +1,9 @@
 class LikesController < ApplicationController
-    before_action :authenticate_user!, only: [ :create, :destroy ]
+  before_action :authenticate_user!, only: [ :create, :destroy ]
+
+  def index
+    @pagy, @likes = pagy(current_user.likes.preload(:post).default_order)
+  end
 
   def create
     post = Post.find(params[:post_id])

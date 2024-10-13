@@ -6,6 +6,8 @@ Rails.application.routes.draw do
   }
 
   resources :posts do
-    resource :like, only: [:create, :destroy]
+    resource :like, only: [ :create, :destroy ]
   end
+
+  resources :likes, only: %i[index]
 end
