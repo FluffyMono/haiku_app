@@ -1,0 +1,12 @@
+%h2 ユーザー詳細
+%ul
+  %li.image
+    = image_tag @user.image
+  %li.user
+    = @user.name
+  %li.email
+    = @user.email
+  %li.profile
+    = @user.profile
+  
+= link_to 'Edit Profile', edit_user_path(@user), class: 'btn btn-primary'
