@@ -7,7 +7,7 @@ class Post < ApplicationRecord
 
   def set_image(image)
     if image.nil?
-    self.image.attach(io: File.open("app/assets/images/sky_clouds_skies_clouds.jpg"), filename: 'bg_image.jpg')
+      self.image.attach(io: File.open("app/assets/images/sky_clouds_skies_clouds.jpg"), filename: "bg_image.jpg")
     end
   end
 end
