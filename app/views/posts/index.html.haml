@@ -2,12 +2,9 @@
   - @posts.each do |post|
     .d-flex.justify-content-center
       .card.my-3.w-75
-        .row.g-0
-          .col-md-8
-            .card
-              = image_tag(post.image, class: "card-img")
-              .card-img-overlay
-                .card-text= post.user.name
-                .text-secondary.card-text.m-3= post.line_top
-                .text-secondary.card-text.m-3= post.line_middle
-                .text-secondary.card-text.m-3= post.line_bottom
+        = image_tag(post.image, class: "card-img")
+        .card-img-overlay
+          .card-text= post.user.name
+          .text-secondary.card-text.m-3= post.line_top
+          .text-secondary.card-text.m-3= post.line_middle
+          .text-secondary.card-text.m-3= post.line_bottom

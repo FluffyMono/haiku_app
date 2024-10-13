@@ -1,15 +1,18 @@
-- if post.user == current_user 
-  %i.fa-solid.fa-heart{"aria-hidden" => "true"}
-  = post.likes.count
-  いいね
+- if post.user == current_user
+  .d-flex.gap-2
+    %i.fa-solid.fa-heart{"aria-hidden" => "true"}
+    = post.likes.count
+    いいね
 - else
   - if post.liked_by?(user)
-    = button_to post_likes_path(post), method: :delete do
-      %i.fa-solid.fa-heart{"aria-hidden" => "true"}
+    .d-flex.gap-2
+      = button_to post_like_path(post), method: :delete do
+        %i.fa-solid.fa-heart{"aria-hidden" => "true"}
       = post.likes.count
       いいね
   - else
-    = button_to post_likes_path(post) do
-      %i.fa-regular.fa-heart{"aria-hidden" => "true"}
+    .d-flex.gap-2
+      = button_to post_like_path(post) do
+        %i.fa-regular.fa-heart{"aria-hidden" => "true"}
       = post.likes.count
       いいね
