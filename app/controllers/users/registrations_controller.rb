@@ -3,7 +3,7 @@
 class Users::RegistrationsController < Devise::RegistrationsController
   before_action :configure_sign_up_params, only: [ :create ]
   before_action :configure_account_update_params, only: [ :update ]
-  before_action :correct_user, only: [ :edit, :update ]
+  before_action :correct_user, only: [ :edit ]
 
 
   # GET /resource/sign_up
@@ -47,6 +47,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # PUT /resource
   def update
+    return unless @user == current_user
     super
   end
 
