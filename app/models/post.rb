@@ -1,6 +1,9 @@
 class Post < ApplicationRecord
   belongs_to :user
-  has_one_attached :image
+  has_one_attached :image do |attachable|
+    attachable.variant :card_display, resize_to_limit: [ 200, 200 ]
+    attachable.variant :thumbnail, resize_to_limit: [ 100, 100 ]
+  end
   has_many :likes, dependent: :destroy
   validates :line_top, :line_bottom, presence: true, length: { maximum: 7 }
   validates :line_middle, presence: true, length: { maximum: 10 }
@@ -8,7 +11,7 @@ class Post < ApplicationRecord
 
   def set_image(image)
     if image.nil?
-      image.attach(io: File.open("app/assets/images/sky_clouds_skies_clouds.jpg"), filename: 'bg_image.jpg')
+      self.image.attach(io: File.open("app/assets/images/sky_clouds_skies_clouds.jpg"), filename: 'bg_image.jpg')
     end
   end
 
