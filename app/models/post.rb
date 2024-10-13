@@ -8,6 +8,7 @@ class Post < ApplicationRecord
   has_many :likes, dependent: :destroy
   validates :line_top, :line_bottom, presence: true, length: { maximum: 7 }
   validates :line_middle, presence: true, length: { maximum: 10 }
+  validate :either_line_must_have_kigo
   scope :latest_order, -> { order(created_at: :desc) }
   scope :ordered_by_likes, -> { joins(:likes).group('posts.id').order('COUNT(likes.id) DESC') }
 
@@ -19,5 +20,11 @@ class Post < ApplicationRecord
 
   def liked_by?(user)
     likes.exists?(user_id: user.id)
+  end
+
+  def either_line_must_have_kigo
+    if (line_top + line_middle + line_bottom).exclude?(kigo.word)
+      errors.add(:kigo_id, "(#{kigo.word})が必要です")
+    end
   end
 end

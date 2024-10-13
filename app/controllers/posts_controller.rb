@@ -1,5 +1,5 @@
 class PostsController < ApplicationController
-  before_action :authenticate_user!, only: [ :create, :destroy, :edit, :update ]
+  before_action :authenticate_user!, except: [ :index, :show ]
   before_action :correct_post,   only: [ :destroy, :edit, :update ]
 
   def create
@@ -9,8 +9,9 @@ class PostsController < ApplicationController
       flash[:success] = "俳句が作成されました！"
       redirect_to root_url
     else
-      render :new, status: :unprocessable_entity
+      @kigo = @post.kigo  # newで決定された季語を提供する
       flash[:alart] = "俳句の作成ができませんでした。"
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -26,6 +27,7 @@ class PostsController < ApplicationController
 
   def new
     @post = current_user.posts.build
+    @kigo = Kigo.where(season: current_season).sample
   end
 
   def edit
@@ -48,11 +50,24 @@ class PostsController < ApplicationController
   private
 
     def post_params
-      params.require(:post).permit(:image, :line_top, :line_middle, :line_bottom)
+      params.require(:post).permit(:image, :line_top, :line_middle, :line_bottom, :kigo_id)
     end
 
     def correct_post
       @post = current_user.posts.find_by(id: params[:id])
       redirect_to root_url, status: :see_other if @post.nil?
+    end
+
+    def current_season
+      month = Time.zone.today.month
+      if month.between?(3, 5) then
+        :spring
+      elsif month.between?(6, 8) then
+        :summer
+      elsif month.between?(9, 10) then
+        :fall
+      else
+        :winter
+      end
     end
 end
