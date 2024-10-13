@@ -1,4 +1,5 @@
 class Post < ApplicationRecord
+  belongs_to :kigo
   belongs_to :user
   has_one_attached :image do |attachable|
     attachable.variant :card_display, resize_to_limit: [ 200, 200 ]
