@@ -5,5 +5,7 @@ Rails.application.routes.draw do
     registrations: 'users/registrations',
   }
 
-  resources :posts
+  resources :posts do
+    resource :like, only: [:create, :destroy]
+  end
 end
