@@ -11,4 +11,8 @@ class Post < ApplicationRecord
       image.attach(io: File.open("app/assets/images/sky_clouds_skies_clouds.jpg"), filename: 'bg_image.jpg')
     end
   end
+
+  def liked_by?(user)
+    likes.exists?(user_id: user.id)
+  end
 end
