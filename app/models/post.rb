@@ -1,6 +1,7 @@
 class Post < ApplicationRecord
   belongs_to :user
   has_one_attached :image
+  has_many :likes, dependent: :destroy
   validates :line_top, :line_bottom, presence: true, length: { maximum: 7 }
   validates :line_middle, presence: true, length: { maximum: 10 }
   scope :latest_order, -> { order(created_at: :desc) }
