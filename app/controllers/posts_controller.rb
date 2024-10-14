@@ -48,8 +48,8 @@ class PostsController < ApplicationController
   def show
     @post = Post.find(params[:id])
     @same_kigo_posts = Post.latest_order
-      .where.not(user_id: @post.user)
-      .merge(Post.latest_order.where(kigo_id: @post.kigo))
+      .where.not([ "id = ? or user_id = ?", @post, current_user.id ])
+      .merge(Post.latest_order.where(kigo_id: @post.kigo)).limit(4)
   end
 
   private

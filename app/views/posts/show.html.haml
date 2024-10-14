@@ -17,9 +17,19 @@
         = render 'likes/like', post: @post, user: current_user
         .fs-6.my-3= "作者：#{@post.user.name}"
         .fs-6.my-3= "作成日：#{l @post.created_at}"
-  %h2 同じ季語の俳句
+
+  %h2.mt-5.mb-4 同じ季語の俳句
   .row
-    .col-md-8.mx-auto
-      - @same_kigo_posts.each do |same_kigo_posts|
+    - @same_kigo_posts.each do |same_kigo_posts|
+      .col-md-3
         = link_to post_path(same_kigo_posts), class: 'text-decoration-none' do
-          = render 'posts/haiku', post: same_kigo_posts
+          .card.mb-4
+            .row.g-0.mx-3.my-1
+              .col-md-4
+                = image_tag(same_kigo_posts.image, class: "card-img object-fit-cover", size: '200x160')
+              .col-md-8
+                .card-body.d-flex.justify-content-center
+                  .group
+                    .fs-5.card-text.mx-3.mb-2.mt-2.haiku-text.fw-bold.link-underline-opacity-0= same_kigo_posts.line_top
+                    .fs-5.card-text.m-3.d-flex.haiku-text.fw-bold= same_kigo_posts.line_middle
+                    .fs-5.card-text.mx-3.mt-2.mb-2.d-flex.haiku-text.fw-bold= same_kigo_posts.line_bottom
