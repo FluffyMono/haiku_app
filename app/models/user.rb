@@ -3,7 +3,9 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-  has_one_attached :image
+  if ENV["SECRET_KEY_BASE_DUMMY"].nil?
+    has_one_attached :image
+  end
   has_many :posts, dependent: :destroy
   has_many :likes, dependent: :destroy
   validates :name, presence: true

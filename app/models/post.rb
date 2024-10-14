@@ -6,11 +6,6 @@ class Post < ApplicationRecord
     attachable.variant :thumbnail, resize_to_limit: [ 100, 100 ]
   end
   has_many :likes, dependent: :destroy
-  has_one_attached :image do |attachable|
-    attachable.variant :card_display, resize_to_limit: [ 200, 200 ]
-    attachable.variant :thumbnail, resize_to_limit: [ 100, 100 ]
-  end
-  has_many :likes, dependent: :destroy
   validates :line_top, :line_bottom, presence: true, length: { maximum: 7 }
   validates :line_middle, presence: true, length: { maximum: 10 }
   validate :either_line_must_have_kigo
