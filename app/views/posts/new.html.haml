@@ -1,7 +1,9 @@
 .container
-  .text-center.fs-1
-    .badge.bg-primary
+  .text-center.fs-1{'data-controller': 'clipboard'}
+    .badge.bg-primary{'data-clipboard-target': 'source'}
       = @kigo.word
+    = button_tag '', class: 'd-inline-block align-bottom fs-6', data: { 'clipboard-target': 'copy', action: 'clipboard#copy'} do
+      %i.fa-solid.fa-copy.ms-1.me-2<>
     .d-inline-block.fs-2
       を使って詠もう
   = form_with(model: @post) do |f|
@@ -18,4 +20,3 @@
     = f.text_field :line_bottom, class: 'form-control'
     = f.file_field :image, accept: "image/jpeg,image/gif,image/png", class: 'form-control', direct_upload: true
     = f.submit "投稿", class: "btn btn-primary"
-
