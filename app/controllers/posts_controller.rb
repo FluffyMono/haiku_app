@@ -7,7 +7,7 @@ class PostsController < ApplicationController
     @post.set_image(params[:post][:image])
     if @post.save
       flash[:success] = "俳句が作成されました！"
-      redirect_to root_url
+      redirect_to posts_path
     else
       @kigo = @post.kigo  # newで決定された季語を提供する
       flash[:alart] = "俳句の作成ができませんでした。"

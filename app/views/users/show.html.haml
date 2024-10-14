@@ -1,12 +1,15 @@
-%h2 ユーザー詳細
-%ul
-  %li.image
-    = image_tag @user.image
-  %li.user
-    = @user.name
-  %li.email
-    = @user.email
-  %li.profile
-    = @user.profile
-  
-= link_to 'Edit Profile', edit_user_path(@user), class: 'btn btn-primary'
+.container
+  .row
+    .col-md-4
+      .fs-2.py-4
+        = image_tag(@user.image, class: 'user-image', type: :card_display, size: '150x150')
+      .vstack.gap-2
+        .fs-5= @user.name
+        .fs-5= @user.email
+        .fs-5= @user.profile
+        = link_to '編集する', edit_user_path(@user), class: 'primary-link'
+    .col-md-6
+      .fs-5.fw-bold　自分の投稿
+      - @posts.each do |post|
+        = link_to edit_post_path(post), class: 'text-decoration-none' do
+          = render 'posts/haiku', post: post
