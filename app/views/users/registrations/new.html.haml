@@ -3,7 +3,7 @@
   = form_for(resource, as: resource_name, url: user_registration_path) do |f|
     = render "users/shared/error_messages", resource: @user
     .vstack-4
-      .mb-3 
+      .mb-3
         = f.label :名前, class: "form-label"
         = f.text_field :name, autofocus: true, class: 'form-control'
       .mb-3
@@ -13,7 +13,8 @@
         = f.label :パスワード, class: "form-label"
         = f.password_field :password, autocomplete: "current-password", class: 'form-control'
       .mb-3
+        = f.label :アイコン, class: 'form-label'
         = f.file_field :image, accept: "image/jpeg,image/gif,image/png", class: 'form-control', direct_upload: true
       .mb-3
-        = f.submit "新規登録する", class: "btn btn-outline-success"
+        = f.submit "新規登録する", class: "btn btn-outline-primary"
       = render "users/shared/links"

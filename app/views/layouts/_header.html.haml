@@ -1,12 +1,25 @@
 %nav.navbar.navbar-expand-lg.navbar-light.border-bottom.mb-4.justify-content-md-between
   .container
-    = link_to 'haiky', root_path, id: "logo"
+    = link_to 'haiky', root_path, id: "logo", class: "primary-link"
     %ul.nav.nav-pills
       - if user_signed_in?
         %li.nav-item
-          = button_to 'ログアウト', destroy_user_session_path, method: :delete, class: "nav-link"
+          = link_to '俳句一覧', posts_path, class: "nav-link primary-link"
+        %li.nav-item
+          = link_to ranking_likes_path, class: "nav-link primary-link" do
+            %i.fa-solid.fa-ranking-star
+            ランキング
+        %li.nav-item
+          = link_to new_post_path, class: "nav-link primary-link" do
+            %i.fa-solid.fa-pen-to-square
+            俳句作成
+        %li.nav-item.d-flex
+          = link_to user_path(current_user), class: "nav-link primary-link" do
+            %i.fa-solid.fa-user
+        %li.nav-item
+          = button_to 'ログアウト', destroy_user_session_path, method: :delete, class: "nav-link primary-link"
       - else
         %li.nav-item
-          = link_to "アカウント新規作成", new_user_registration_path, class: "nav-link link-success"
+          = link_to "アカウント新規作成", new_user_registration_path, class: "nav-link primary-link"
         %li.nav-item
-          = link_to 'ログイン', new_user_session_path, class: "nav-link link-success"
+          = link_to 'ログイン', new_user_session_path, class: "nav-link primary-link"

@@ -1,15 +1,20 @@
 .container
-  = form_with(model: @post) do |f|
-    %ul
-      - @post.errors.each do |error|
-        %li
-          = error.full_message
-    = f.label :上五, class: 'form-label'
-    = f.text_field :line_top, class: 'form-control'
-    = f.label :中七, class: 'form-label'
-    = f.text_field :line_middle, class: 'form-control'
-    = f.label :下五, class: 'form-label'
-    = f.text_field :line_bottom, class: 'form-control'
-    = f.file_field :image, accept: "image/jpeg,image/gif,image/png", class: 'form-control', direct_upload: true
-    = f.submit "投稿", class: "btn btn-primary"
-
+  .row
+    .col-md-6.mx-auto
+      = form_with(model: @post) do |f|
+        = render 'layouts/error', resource: @post
+        .vstack-4
+          .mb-3
+            = f.label :最初の5, class: 'form-label'
+            = f.text_field :line_top, class: 'form-control'
+          .mb-3
+            = f.label :中の7, class: 'form-label'
+            = f.text_field :line_middle, class: 'form-control'
+          .mb-3
+            = f.label :最後の5, class: 'form-label'
+            = f.text_field :line_bottom, class: 'form-control'
+          .mb-3
+            = f.label :俳句のイメージ画像, class: 'form-label'
+            = f.file_field :image, accept: "image/jpeg,image/gif,image/png", class: 'form-control', direct_upload: true
+          .mb-3
+            = f.submit "投稿", class: "btn btn-outline-primary"

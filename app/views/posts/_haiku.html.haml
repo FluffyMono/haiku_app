@@ -1,0 +1,10 @@
+.card.mb-4
+  .row.g-0.mx-3.my-3
+    .col-md-4
+      = image_tag(post.image, class: "card-img object-fit-cover", size: '200x250')
+    .col-md-8
+      .card-body.d-flex.justify-content-center
+        .group
+          .fs-3.card-text.m-3.haiku-text.fw-bold.link-underline-opacity-0= post.line_top
+          .fs-3.card-text.m-3.d-flex.haiku-text.fw-bold= post.line_middle
+          .fs-3.card-text.m-3.d-flex.haiku-text.fw-bold= post.line_bottom

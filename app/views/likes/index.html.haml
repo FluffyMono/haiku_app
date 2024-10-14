@@ -1,10 +1,5 @@
 .container
-  - @likes.each do |like|
-    .d-flex.justify-content-center
-      .card.my-3.w-75
-        = image_tag(like.post.image, class: "card-img")
-        .card-img-overlay
-          .card-text= like.post.user.name
-          .text-secondary.card-text.m-3= like.post.line_top
-          .text-secondary.card-text.m-3= like.post.line_middle
-          .text-secondary.card-text.m-3= like.post.line_bottom
+  .row
+    - @likes.each do |like|
+      .col-sm-6.mb-3.mb-sm-0
+        = render 'posts/haiku', post: like.post

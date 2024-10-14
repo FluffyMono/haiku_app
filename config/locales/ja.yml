@@ -2,7 +2,11 @@
 ja:
   activerecord:
     attributes:
-      
+      post:
+        line_top: 最初の5
+        line_middle: 中の7
+        line_bottom: 最後の5
+        kigo_id: 季語
     errors:
       messages:
         record_invalid: "バリデーションに失敗しました: %{errors}"

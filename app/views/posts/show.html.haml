@@ -1,9 +1,19 @@
 .container
-  .card.my-3.w-75
-    = image_tag(@post.image, class: "card-img")
-    .card-img-overlay
-      .card-text= @post.user.name
-      .text-secondary.card-text.m-3= @post.line_top
-      .text-secondary.card-text.m-3= @post.line_middle
-      .text-secondary.card-text.m-3= @post.line_bottom
-  = render 'likes/like', post: @post, user: current_user
+  .row
+    .col-md-8.mx-auto
+      .card.mb-4
+        .row.g-0.mx-3.my-3
+          .col-md-4
+            = image_tag(@post.image, class: "card-img object-fit-cover", size: '200x200')
+          .col-md-8
+            .card-body.d-flex.justify-content-center
+              .group
+                .fs-3.card-text.m-3.haiku-text.fw-bold.link-underline-opacity-0= @post.line_top
+                .fs-3.card-text.m-3.d-flex.haiku-text.fw-bold= @post.line_middle
+                .fs-3.card-text.m-3.d-flex.haiku-text.fw-bold= @post.line_bottom
+
+
+      .hstack.gap-4
+        = render 'likes/like', post: @post, user: current_user
+        .fs-6.my-3= "作者：#{@post.user.name}"
+        .fs-6.my-3= "作成日：#{l @post.created_at}"
