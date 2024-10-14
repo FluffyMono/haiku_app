@@ -17,3 +17,9 @@
         = render 'likes/like', post: @post, user: current_user
         .fs-6.my-3= "作者：#{@post.user.name}"
         .fs-6.my-3= "作成日：#{l @post.created_at}"
+  %h2 同じ季語の俳句
+  .row
+    .col-md-8.mx-auto
+      - @same_kigo_posts.each do |same_kigo_posts|
+        = link_to post_path(same_kigo_posts), class: 'text-decoration-none' do
+          = render 'posts/haiku', post: same_kigo_posts
